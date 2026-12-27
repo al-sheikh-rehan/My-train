@@ -688,6 +688,32 @@ export function SpotHomeView({
             ))}
           </ul>
         </section>
+
+        {/* Keep Popular Train shortcuts visible alongside Search History */}
+        {isRealHistory && (
+          <section className="rounded-lg border border-[#DDE3EA] bg-white shadow-[0_1px_3px_rgba(15,23,42,0.08)] overflow-hidden lg:col-start-2">
+            <div className="flex items-center justify-between border-b border-[#E5E7EB] px-4 py-2.5">
+              <h2 className="text-xs font-semibold tracking-wider text-[#64748B]">
+                POPULAR TRAINS
+              </h2>
+            </div>
+            <div className="flex flex-wrap gap-2 p-3.5">
+              {POPULAR_TRAINS.map((preset) => (
+                <button
+                  key={preset.trainNumber}
+                  type="button"
+                  onClick={() => onTrackLiveTrain(preset.trainNumber, todayIst)}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-[#DDE3EA] bg-[#F8FAFC] px-3 py-1.5 text-xs font-medium text-[#111827] transition-colors hover:border-[#1560BD] hover:bg-[#EBF2FA] hover:text-[#1560BD] cursor-pointer"
+                >
+                  <span className="font-mono font-semibold text-[#1560BD] tabular-nums">
+                    {preset.trainNumber}
+                  </span>
+                  <span className="truncate">{preset.trainName}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Route Search Error */}

@@ -482,7 +482,7 @@ export function LiveStatusView({
           <button
             type="submit"
             disabled={loading}
-            className="h-11 rounded-lg bg-[#1F8A3D] px- text-sm font-semibold text-white transition-colorshover:bg-[#197332] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1560BD]"
+            className="h-11 rounded-lg bg-[#1F8A3D] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#197332] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1560BD]"
           >
             {loading ? 'Checking…' : 'Track Train'}
           </button>

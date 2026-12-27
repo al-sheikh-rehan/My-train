@@ -274,7 +274,7 @@ export function LiveMapView({
   const filteredNetworkTrains = useMemo(() => {
     const q = networkQuery.trim().toLowerCase();
     return networkTrains.filter((t) => {
-      if (delayFilter === 'ontime' && t.delayMins > 15) return false;
+      if (delayFilter === 'ontime' && t.delayMins > 5) return false;
       if (delayFilter === 'late15' && t.delayMins < 15) return false;
       if (delayFilter === 'late60' && t.delayMins < 60) return false;
       if (q) {
@@ -638,7 +638,7 @@ export function LiveMapView({
               <button
                 type="submit"
                 disabled={loading}
-                className="h-10 rounded-lg bg-[#1F8A3D] px- text-sm font-semibold text-white transition-colorshover:bg-[#197332] disabled:opacity-60 cursor-pointer whitespace-nowrap"
+                className="h-10 rounded-lg bg-[#1F8A3D] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#197332] disabled:opacity-60 cursor-pointer whitespace-nowrap"
               >
                 {loading ? 'Loading…' : 'Show on Map'}
               </button>
@@ -720,7 +720,7 @@ export function LiveMapView({
                 ))}
               </div>
 
-              <div className="relative w-full sm:w-52">
+              <div className="relative w-full sm:w-56">
                 <Search
                   className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#64748B]"
                   aria-hidden="true"
@@ -729,9 +729,20 @@ export function LiveMapView({
                   type="text"
                   value={networkQuery}
                   onChange={(e) => setNetworkQuery(e.target.value)}
-                  placeholder="Find train or station…"
-                  className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white pl-8 pr-3 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1560BD] focus:outline-none"
+                  placeholder="Train no. or station…"
+                  aria-label="Filter map trains by train number or station code"
+                  className="h-9 w-full rounded-lg border border-[#CBD5E1] bg-white pl-8 pr-8 text-xs text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#1560BD] focus:outline-none"
                 />
+                {networkQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setNetworkQuery('')}
+                    aria-label="Clear map search"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
             </div>
 
