@@ -1,0 +1,6 @@
+{
+  "name": "RailPulse",
+  "description": "Live Indian Railways train running status, stop-by-stop timetable delays, and 10-digit PNR booking status powered by Loko.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
